@@ -1996,10 +1996,11 @@ if (realKey) {
 const manifest = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8'))
 
 assert.equal(manifest.dependencies['@deepseek-ai/dsh-tools'], undefined, 'no production dependency on @deepseek-ai/dsh-tools')
-assert.equal(manifest.peerDependencies['@deepseek-ai/dsh-tools'], '^0.2.1-rc.3', 'peer requirement kept as ^0.2.1-rc.3')
+assert.equal(manifest.peerDependencies['@deepseek-ai/dsh-tools'], '>=0.2.1-rc.3 <0.4.0-0', 'peer requirement kept as >=0.2.1-rc.3 <0.4.0-0 (DSH 0.2.x and 0.3.x, prereleases included)')
+assert.equal(manifest.engines.dsh, '>=0.2.1-rc.3 <0.4.0-0', 'engines.dsh declares the supported DSH range (it alone decides compatibility)')
 assert.equal(manifest.peerDependenciesMeta['@deepseek-ai/dsh-tools'].optional, true, '@deepseek-ai/dsh-tools peer marked optional')
 assert.equal(manifest.peerDependenciesMeta['@deepseek-ai/cordis'].optional, true, '@deepseek-ai/cordis peer marked optional')
-assert.equal(manifest.devDependencies['@deepseek-ai/dsh-tools'], '0.2.1-rc.3', 'devDependency pinned to 0.2.1-rc.3 for local tests')
+assert.equal(manifest.devDependencies['@deepseek-ai/dsh-tools'], '0.3.0-rc.1', 'devDependency pinned to 0.3.0-rc.1 for local tests')
 
 // The lockfile must agree with the manifest, and must not carry dsh-tools as a
 // production package — a non-dev entry there is what lands in an installed profile.
@@ -2057,6 +2058,6 @@ try {
   rmSync(probeFile, { force: true })
 }
 
-console.log('ok - dsh-tools is host-provided: no prod dependency, optional peer ^0.2.1-rc.3, dev-only lockfile entries, resolution prefers the DSH process entry point, schemastery untouched')
+console.log('ok - dsh-tools is host-provided: no prod dependency, optional peer >=0.2.1-rc.3 <0.4.0-0, engines.dsh range declared, dev-only lockfile entries, resolution prefers the DSH process entry point, schemastery untouched')
 
 console.log('\nAll checks passed.')

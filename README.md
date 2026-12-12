@@ -25,10 +25,16 @@ entire surface; nothing else is registered under any condition.
 > bounded by Linear's own API and by your key's permissions, so it extends
 > coverage, it does not guarantee parity. See [Limitations](#limitations).
 
-> Status: this is **version 0.2.5** of the standalone implementation — the
+> Status: this is **version 0.3.0** of the standalone implementation — the
 > GitHub release for it is
-> [KB1SLN-Labs/dsh-linear/releases/tag/v0.2.5](https://github.com/KB1SLN-Labs/dsh-linear/releases/tag/v0.2.5),
-> and the package is published on npm as `@kb1slnlabs/dsh-linear`. **0.2.5** marks
+> [KB1SLN-Labs/dsh-linear/releases/tag/v0.3.0](https://github.com/KB1SLN-Labs/dsh-linear/releases/tag/v0.3.0),
+> and the package is published on npm as `@kb1slnlabs/dsh-linear`. **0.3.0** makes
+> the plugin loadable on DSH 0.3.x: it declares `engines.dsh: >=0.2.1-rc.3 <0.4.0-0`
+> (and the matching optional `@deepseek-ai/dsh-tools` peer range) instead of the
+> 0.2-only `^0.2.1-rc.3`, which DSH 0.3.0-rc.1 rejected as
+> `incompatible-version`. The tool code is unchanged and was verified against a
+> DSH 0.3.0-rc.1 host (dsh-tools 0.3.0-rc.1, schemastery 3.20.0, cordis 4.2.0);
+> DSH 0.2.1-rc.3 and later remain supported, DSH 0.4.x is not. **0.2.5** marks
 > the Cordis peer as host-provided/optional so pnpm no longer emits a misleading
 > missing-peer warning; **0.2.4** introduced the schema conflict fix. **0.2.4** is a
 > patch over **0.2.3**: it updates the schema dependency,
@@ -205,9 +211,9 @@ Override env vars used to pin dependency resolution (mainly for offline tests):
 ### DSH Desktop — easiest
 
 1. In DSH Desktop choose **Plugins > Add plugin**, paste
-   `https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.2.5/kb1slnlabs-dsh-linear.tgz`,
+   `https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.3.0/kb1slnlabs-dsh-linear.tgz`,
    then **install** it and **enable** the plugin. Pasting that URL installs the
-   0.2.5 release directly.
+   0.3.0 release directly.
 2. A Linear personal API key can be supplied by one of the supported methods, and
    the key-file option is shown below. See [Configuration](#configuration) for
    the Windows steps and the other supported options. Never paste the key into chat.
@@ -267,7 +273,7 @@ other. The commands further down this section target the **web profile**.
    do not rely on a `dsh` on your PATH, which may belong to a different install):
 
    ```powershell
-   & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.2.5/kb1slnlabs-dsh-linear.tgz
+   & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.3.0/kb1slnlabs-dsh-linear.tgz
    ```
 
 3. **Reopen DSH Desktop and start a new conversation.** A session that was already
@@ -288,12 +294,18 @@ other. The commands further down this section target the **web profile**.
    Replace `<issue-id>` with an issue you can see, e.g. `TEAM-123`. A correct answer
    means the plugin loaded **and** the key resolved.
 
- **0.2.4** updates the schema dependency, `@deepseek-ai/schemastery`, to prevent a
-conflict with Ponytail — install 0.2.5 (or at least 0.2.4) rather than an earlier
-version if that conflict is what you are hitting; 0.2.5 adds only the optional-peer
-packaging change on top of it.
+  **0.2.4** updates the schema dependency, `@deepseek-ai/schemastery`, to prevent a
+conflict with Ponytail — install 0.3.0 (or at least 0.2.4) rather than an earlier
+version if that conflict is what you are hitting. On DSH 0.3.x, install **0.3.0**:
+earlier versions declare a 0.2-only peer range and DSH 0.3 refuses them with
+`incompatible-version`.
 
-0.2.5 requires a full DSH host. Earlier release 0.2.3 was tested in DSH Desktop on Windows; 0.2.4 has been tested with a clean rc.5 profile and mocked Linear calls, but has not yet been verified in macOS Desktop. 0.2.5 has not been live-tested on macOS either — the packaging change it carries is not a separately verified runtime result.
+0.3.0 requires a full DSH host. Its tool code is unchanged from 0.2.5 and was
+verified against a DSH 0.3.0-rc.1 host (dsh-tools 0.3.0-rc.1, schemastery 3.20.0,
+cordis 4.2.0) with the offline suite; earlier release 0.2.3 was tested in DSH
+Desktop on Windows; 0.2.4 has been tested with a clean rc.5 profile and mocked
+Linear calls, but has not yet been verified in macOS Desktop. 0.3.0 has not been
+live-tested on macOS either.
 
 **If something goes wrong:**
 
@@ -309,8 +321,8 @@ packaging change on top of it.
 
 ### The four install routes below are web-profile alternatives
 
-This is **version 0.2.5** of the standalone implementation; its release is
-[KB1SLN-Labs/dsh-linear/releases/tag/v0.2.5](https://github.com/KB1SLN-Labs/dsh-linear/releases/tag/v0.2.5),
+This is **version 0.3.0** of the standalone implementation; its release is
+[KB1SLN-Labs/dsh-linear/releases/tag/v0.3.0](https://github.com/KB1SLN-Labs/dsh-linear/releases/tag/v0.3.0),
 and the tarball attached to that release — `kb1slnlabs-dsh-linear.tgz` — is the
 pinned artifact for route 4 below. Four install routes:
 
@@ -324,13 +336,14 @@ dsh plugin --profile web add link:<absolute-path-to-this-directory>
 # 2. from the public GitHub repository (default branch — unpinned)
 dsh plugin --profile web add github:KB1SLN-Labs/dsh-linear
 
-# 3. from npm, pinned to npm version 0.2.4. 0.2.4 can show a missing Cordis peer
-#    warning because DSH supplies Cordis; the 0.2.5 release tarball below avoids it.
-dsh plugin --profile web add @kb1slnlabs/dsh-linear@0.2.4
+# 3. from npm, pinned to npm version 0.3.0. Earlier npm versions can show a
+#    missing Cordis peer warning because DSH supplies Cordis; the release
+#    tarball below avoids it.
+dsh plugin --profile web add @kb1slnlabs/dsh-linear@0.3.0
 
-# 4. version-pinned release asset — download the tarball attached to the v0.2.5
+# 4. version-pinned release asset — download the tarball attached to the v0.3.0
 #    GitHub release, then install it from disk:
-#    https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.2.5/kb1slnlabs-dsh-linear.tgz
+#    https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.3.0/kb1slnlabs-dsh-linear.tgz
 dsh plugin --profile web add file:./kb1slnlabs-dsh-linear.tgz
 ```
 
@@ -343,10 +356,10 @@ Route 1 (`link:`) points pnpm at the directory rather than copying it, so the pr
 picks up edits in place. Use an **absolute** path — that is what this repo's own install
 used, and it is what makes the spec unambiguous regardless of where `dsh plugin` runs
 from. Routes 2–4 install a copy instead, so later source edits do not leak into the
-profile. Route 3 pins npm version 0.2.4 and route 4 pins 0.2.5: `kb1slnlabs-dsh-linear.tgz`
-is the fixed release-asset name for the v0.2.5 GitHub release — renamed from the output of
+profile. Route 3 pins npm version 0.3.0 and route 4 pins 0.3.0: `kb1slnlabs-dsh-linear.tgz`
+is the fixed release-asset name for the v0.3.0 GitHub release — renamed from the output of
 `npm pack`, not the filename npm itself generates. Route 2 follows the repository's
-default branch, so it is not guaranteed to install 0.2.5 once newer work exists; use
+default branch, so it is not guaranteed to install 0.3.0 once newer work exists; use
 route 4 when reproducibility matters.
 
 The clean scratch profile behind the verification described under
@@ -368,10 +381,10 @@ first, then from an anchor derived portably from `process.execPath` (the npm/pnp
 prefix), then `%APPDATA%/npm/node_modules` on Windows or `/usr/local/lib/node_modules` /
 `/usr/lib/node_modules` on POSIX.
 
-The `@deepseek-ai/dsh-tools` this package needs is **provided by the host DSH runtime**, not shipped with it. It is a `peerDependency` at `^0.2.1-rc.3`, marked
+The `@deepseek-ai/dsh-tools` this package needs is **provided by the host DSH runtime**, not shipped with it. It is a `peerDependency` at `>=0.2.1-rc.3 <0.4.0-0`, marked
 **optional** in `peerDependenciesMeta` so package managers do not auto-install or
 hoist their own copy into the profile, and it appears only in `devDependencies`
-(`0.2.1-rc.3`) for local test use — the lockfile entries are `dev`-only, so an
+(`0.3.0-rc.1`) for local test use — the lockfile entries are `dev`-only, so an
 installed profile gets no `@deepseek-ai/dsh-tools` of its own.
 
 Why: DSH's PTC scheduler keeps its state on a **private per-module Symbol**. A copy
@@ -400,8 +413,11 @@ not provide — this is a load failure, not a warning you can ignore. Use a **fu
 or Desktop profile** instead.
 
 The `@deepseek-ai/dsh-tools` peer requirement in `package.json` is
-`^0.2.1-rc.3`, which names the host this plugin has actually been verified against —
-**DSH Desktop 0.2.1-rc.3**, the loader run described under [Testing](#testing).
+`>=0.2.1-rc.3 <0.4.0-0`, mirrored by `engines.dsh` — which alone decides DSH
+compatibility at install and activation. The hosts this plugin has actually been
+verified against: **DSH Desktop 0.2.1-rc.3** (the loader run described under
+[Testing](#testing)) and a **DSH 0.3.0-rc.1** host (dsh-tools 0.3.0-rc.1,
+schemastery 3.20.0, cordis 4.2.0) through the offline suite.
 Earlier manifests declared `^0.1.1-rc.2`, and for a while an OR range
 (`^0.1.1-rc.2 || ^0.2.1-rc.3`); both are gone in 0.2.1, because the 0.1 series is
 not a host this release targets. `test.js` now **does** check this packaging — the
@@ -414,7 +430,8 @@ dsh-tools, dev-only lockfile entries, and the resolution order described above (
 ```
 node test.js          # module surface (name/inject/apply/Config), 26 tool
                       # registrations, dsh-tools packaging and resolution (no
-                      # production dependency on it, peer ^0.2.1-rc.3 marked
+                      # production dependency on it, peer >=0.2.1-rc.3 <0.4.0-0
+                      # and engines.dsh marked
                       # optional, dev-only lockfile entries, resolution prefers
                       # the DSH process entry point, schemastery untouched), an
                       # `mcp` config proven inert (no extra
@@ -567,7 +584,7 @@ the automated suites above, so it is recorded here as its own line.
   the failure itself identifies which copy was in play, so it stays the leading explanation
   rather than a proven root cause. The packaging contract itself *is* checked by `test.js`:
   no production dependency on dsh-tools, an optional
-  `^0.2.1-rc.3` peer, dev-only lockfile entries, and resolution that prefers the running
+  `>=0.2.1-rc.3 <0.4.0-0` peer, dev-only lockfile entries, and resolution that prefers the running
   DSH process entry point. The only 0.2.2-candidate session evidence available is the
   user-reported successful read-only lookup above; no automated live run against 0.2.2 has
   been performed here, and no full DSH Desktop conversation on 0.2.3 has been exercised —
